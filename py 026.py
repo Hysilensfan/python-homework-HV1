@@ -7,27 +7,37 @@ dic: dict = {
     "U":(2,8),"V":(2,9),"W":(3,2),"X":(3,0),"Y":(3,1),
     "Z":(3,3),
 }
+
 wei = "1987654321"
+
 for i in range(int(input())):
     t = input()
     tot = 0
+    
     if len(t) != 10:
         print("F")
         continue
+        
     if t[0] not in dic:
         print("F")
         continue
+        
     if not t[2:].isdigit():
         print("F")
         continue
+        
     if t[1] not in "12":
         print("F")
         continue
-    n1, n2 = dic[t[0]]
-    n3, n4, n5, n6, n7, n8, n9, n10, n11 = [int(i) for i in t[1:]];l = [n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11]
+        
+    l = dic[t[0]] + [int(i) for i in t[1:]]
+    
     for c in range(10):
         tot += l[c] * int(wei[c])
-    tot += l[10];print("F" if tot %10 != 0 else "T")
+    
+    tot += l[10]
+    
+    print("F" if tot %10 != 0 else "T")
 # second method
 a = {
     'A': (1, 0), 'B': (1, 1), 'C': (1, 2), 'D': (1, 3), 'E': (1, 4),
@@ -37,21 +47,31 @@ a = {
     'U': (2, 8), 'V': (2, 9), 'W': (3, 2), 'X': (3, 0), 'Y': (3, 1),
     'Z': (3, 3)
 }
-t = [input().strip() for i in range(int(input()))]
+w = [1, 9, 8, 7, 6, 5, 4, 3, 2, 1, 1]
+
 def v(id):
     if len(id) != 10:
         return "F"
+        
     if id[0] not in a:
         return "F"
+        
     if id[1] not in '12':
         return "F"
+        
     if not id[2:].isdigit():
         return "F"
+        
     r = a[id[0]]
+    
     n1, n2 = r
+    
     i = [n1, n2] + [int(c) for c in id[1:]]
-    w = [1, 9, 8, 7, 6, 5, 4, 3, 2, 1, 1]
+    
+    
     t = sum(d * w for d, w in zip(i, w))
     return "T" if t % 10 == 0 else "F"
+
+t = [input().strip() for i in range(int(input()))]
 V = [v(tc) for tc in t]
 print("\n".join(V))
