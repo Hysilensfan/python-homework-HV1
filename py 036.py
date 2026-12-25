@@ -1,4 +1,3 @@
-python
 from sys import stdin as si, stdout as so
 
 
