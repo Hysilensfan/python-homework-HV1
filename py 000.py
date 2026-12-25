@@ -1,9 +1,12 @@
-from sys import stdin, stdout
+from sys import stdin as si, stdout as so
 
 
 def main() -> int:
-  print(f"[{stdin.readline().strip()}]")
-	return 0
+    string: str = si.readline().strip()
+
+    so.write(f"[{string}]\n")
+
+    return 0
 
 
 exit(main())
