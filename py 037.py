@@ -9,7 +9,7 @@ def main() -> int:
     times: int = int(stdin.readline())
 
     for _ in range(times):
-        line: str = stdin.readline()
+        line: str = stdin.readline().strip()
         stdout.write(biggest_second_biggest_number(list(map(int, line.split()))))
 
     return 0
