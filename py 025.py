@@ -1,29 +1,52 @@
-# First method
-def f(w):
-    a: int = 1
-    for i in range(2, w+1): # hypothesis input(w) is 1 this row won't operation so output 1(default value of a)
-        a: int = (a * i) % 100000 # When calculating factorials, first remove the zeros, then keep only the last 5 digits.Reduce execution times
-    return a
+# First method - burp force
+from sys import stdin, stdout
+from math import factorial
+
+sys.set_int_max_str_digits(0)
+
+def factorial_last_digit(n: int) -> str:
+    return f"{str(factorial(n)).rstrip()[-1]}\n"
 
 
-for i in range(int(input())):
-    w: int = int(input())
-    v: str = str(f(w))
-    for e in range(len(v)-1, -1, -1):
-        if v[e] != '0':
-            print(v[e])
-            break
+def main() -> int:
+    times: int = int(si.readline())
 
-# Second method
-from math import factorial as fac
+    for _ in range(times):
+        x: int = int(stdin.readline())
+        stdout.write(factorial_last_digit(x) + '\n')
+
+    return 0
 
 
-def not_zero(d: int) -> int:
-    for i in str(d)[::-1]:
-        if int(i) != 0:
-            return int(i)
-    return 0  # In normal execution, this will return an integer.
+exit(main())
+
+# Second method - Utilizing mathematical properties
+
+small: tuple[int, ...] = (1, 1, 2, 6, 4)
+circle: tuple[int, ...] = (6, 2, 4, 8)  # The last digits of positive integer powers of 2 follow a repeating cycle.
 
 
-[print(not_zero(fac(int(input())))) for _ in range(int(input()))]
+def factorial_last_digit(n: int) -> str:
+    result: int = 1
 
+    while n >= 5:  # Enter the loop only when n is at least 5.
+        q: int = n // 5  # Assume n is a multiple of 5 and let n = 5q + r.
+        r: int = n % 5
+        result = result * small[r] * circle[q % 4] % 10
+
+        n = q
+
+    return str(result * small[n] % 10)
+
+
+def main() -> int:
+    times: int = int(si.readline())
+
+    for _ in range(times):
+        x: int = int(stdin.readline())
+        stdout.write(factorial_last_digit(x) + '\n')
+
+    return 0
+
+
+exit(main())
