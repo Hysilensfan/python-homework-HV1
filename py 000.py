@@ -1,2 +1,9 @@
-# first method(this version is more readable and convenient)
-print(f"[{input()}]")
+from sys import stdin, stdout
+
+
+def main() -> int:
+  print(f"[{stdin.readline().strip()}]")
+	return 0
+
+
+exit(main())
