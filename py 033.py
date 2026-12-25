@@ -1,12 +1,32 @@
-for _ in range(int(input())):
-    s, p, tot = int(input()), input().split(","), 0  # Record the number of stops, the floors where the elevator stops, and the total cost. The cost is initialized to 0 by default
-    if len(p) == s:  # Check whether the test data fully conforms to the requirements (optional)
-        fst_p, p = int(p[0]), list(map(int,p[1:]))
-        for a in p:
-            a = int(a)
-            if fst_p > a:
-                tot += (fst_p - a) * 10
-            elif fst_p < a:
-                tot += (a - fst_p) * 20
-            fst_p = a
-        print(tot)
+from sys import stdin, stdout
+
+
+def elevator_spends(d: int, arr: list) -> str:
+    up, down = 20, 10
+
+    if d == len(list(arr)):
+        tot: int = 0
+        seed: int = arr[0]
+
+        for num in arr[1:]:
+            tot += abs(seed - num) * (up if seed < num else down)
+            seed = num
+
+        return f"{tot}\n"
+
+    return f"The data number does not valid.\n"
+
+
+def main() -> int:
+    times: int = int(stdin.readline())
+
+    for _ in range(times):
+        floors: int = int(stdin.readline())
+        floor_arr: list = list(map(int, stdin.readline().split(',')))
+
+        stdout.write(elevator_spends(floors, floor_arr))
+
+    return 0
+
+
+exit(main())
