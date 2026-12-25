@@ -1,12 +1,39 @@
-from sys import stdin as s
+from sys import stdin as si, stdout as so
 
-prime_check = lambda n: n > 1 and all(n % i != 0 for i in range(2, int(n**0.5) + 1))
 
-for i in s:
-    i: int = int(i.strip())
-    if i >= 4:
+def is_prime(n: int) -> bool:
+    if n < 2:
+        return False
+    if n == 2:
+        return True
+    if n % 2 == 0:
+        return False
+
+    for i in range(3, int(n ** 0.5) + 1, 2):
+        if n % i == 0:
+            return False
+    return True
+
+def goldbach_guesses(d: int) -> int:
+    if d > 4:
         tot: int = 0
-        for c in range(2, int(i / 2) + 1):
-            if prime_check(c) + prime_check(i - c) == i:
-                    tot += 1
-        print(tot)
+
+        for i in range(2, int(d / 2) + 1):
+            if is_prime(i) and is_prime(d - i):
+                tot += 1
+
+        return tot
+    return 1
+
+def main() -> int:
+    string: str = si.readline().strip()
+
+    while string != '0':
+        so.write(f"{goldbach_guesses(int(string))}\n")
+        string = si.readline().strip()
+
+    return 0
+
+
+exit(main())
+
