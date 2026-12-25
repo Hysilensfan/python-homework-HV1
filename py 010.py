@@ -1,24 +1,32 @@
-#first method
-a , b , c = [int(x) for x in input().split()]
-"""
-Line 2 equal below code:
-a: int = int(a)
-b: int = int(b)
-c: int = int(c)
-# a, b, c = input().split()
+from sys import stdin as si, stdout as so
 
-"""
-v: int = b ** 2 - a * c * 4
-ans: str = "NoSolution"
-if v == 0:
-    ans: str = f"DR={b / (-2*a)}"
-elif v > 0:
-    ans: str = f"{(-b - v ** 0.5) / (2 * a)} {(-b + v ** 0.5) / (2 * a)}"
-print(ans)
-# second method
-from math import sqrt  # "sqrt" calculates the real square root (with decimals);"isqrt" calculates only the integer part, directly discarding the decimals!
 
-f = lambda a, b, c:b ** 2 - a * c * 4
+def main() -> int:
+    a, b, c = map(int, si.readline().split())
+    """
+    Line 5 equals below code:
+    a, b, c = input().split()
+    a: int = int(a)
+    b: int = int(b)
+    c: int = int(c)
+    
+    """
+    expression_result: int = b ** 2 - 4 * a * c  # a^2 - 4ac
 
-v: int = f(*map(int, input().split()))
-print(f"DR={b / (-2 * a)}" if v == 0 else f"{(-b - sqrt(v)) / (2 * a)} {(-b + sqrt(v)) / (2 * a)}" if v > 0 else "NoSolution")  # Complex ternary operator.
+    # x = (-b \pm \sqrt(expression_result}) / (2 \times a)
+    if expression_result > 0:
+        result: tuple = ((-b + expression_result ** 0.5) / (2 * a), (-b - expression_result ** 0.5) / (2 * a))
+        so.write(' '.join(map(str, sorted(result))))  # Sort the results in ascending order
+    
+    # x = -b / (2 \times a)
+    elif expression_result == 0:
+        so.write(f"DR={-b / (2 * a)}")
+    elif expression_result < 0:
+        so.write("NoSolution")
+
+    so.write('\n')
+
+    return 0
+
+
+exit(main())
