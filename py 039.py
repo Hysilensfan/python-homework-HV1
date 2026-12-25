@@ -12,7 +12,24 @@ def greedy_multiplication(n: int) -> str:
 
         value -= 1
 
-    return f"{''.join(map(str, greedy_choices[::-1]))}\n" if n == 1 else "-1\n"  # The earlier a candidate joins, the larger the number.
+    return f"{''.join(map(str, greedy_choices[::-1]))}\n" if n == 1 else "-1\n"
+    """
+    The earlier a candidate joins, the larger the number.
+
+    Example:
+    216
+
+    216 ÷ 9 = 24
+    24 ÷ 8 = 3
+    3 ÷ 3 = 0
+
+    The candidate:
+    (9, 3, 8)
+
+    reversed:
+    (3, 8, 9)
+    
+    """
 
 
 def main() -> int:
