@@ -2,7 +2,7 @@ from sys import stdin, stdout
 
 
 def mutual_friend(unique_arr: list) -> str:
-    return f"{len(unique_arr[0] & unique_arr[1])}\n"
+    return f"{len(unique_arr[0] & unique_arr[1])}\n"  # AND operation.
 
 
 def main() -> int:
