@@ -1,8 +1,12 @@
-from sys import stdin as c
+from sys import stdin, stdout, exit
 
-for i in c:
-    try:
-        a, b = map(int, i.split())
-        print(4 * a + 6 * b)
-    except:
-        pass
+
+def main() -> int:
+    for line in stdin:  # Keep reading input until EOF is reached
+        line: list = list(map(int, line.strip().split()))
+        stdout.write(f"{line[0] * 4 + line[1] * 6}\n")
+
+    return 0
+
+
+exit(main())
