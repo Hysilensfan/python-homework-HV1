@@ -1,25 +1,29 @@
-# First method
-for _ in range(int(input())):
-    a: str = input()
-    tot: int = 0
-    if len(a) == 16:
-        for i in range(len(a)):
-            if i % 2 == 0:  # Even digit position
-                d= int(a[i]) * 2
-                if d > 9:
-                    d -= 9
-            else:
-                d: int = int(a[i])
-            tot += d
-        if tot % 10 == 0:
-            print('T')
-        else:
-            print('F')
-    else:
-        print('F')
-# Second method
-weight: tuple = (2 , 1) * 8
-credit_card = lambda s: 'T' if not divmod(sum([sum(map(int, str(int(x) * y))) for x, y in zip(s, weight)]), 10)[1] and len(
-    s) == 16 else 'F'  # divmod() function will return tuple that include quotient and remainder from two parameters.
+from sys import stdin, stdout
 
-[print(credit_card(input())) for _ in range(int(input()))]
+weight: tuple = (2, 1) * 8
+
+
+def credit_card(s: str) -> str:
+    if len(s) != 16 or not all(char.isdigit() for char in s):  # Return 'F' immediately if invalid
+        return 'F\n'
+
+    total: int = sum(
+        sum(
+            map(int, str(int(char) * wei))
+        ) for char, wei in zip(s, weight)
+    )
+
+    return 'T\n' if total % 10 == 0 else 'F\n'
+
+
+def main() -> int:
+    times: int = int(stdin.readline())
+
+    for _ in range(times):
+        string: str = stdin.readline().strip()
+        stdout.write(credit_card(string))
+
+    return 0
+
+
+exit(main())
