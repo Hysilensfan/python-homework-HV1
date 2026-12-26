@@ -1,10 +1,13 @@
-from sys import stdin, stdout, exit
+from sys import stdin, stdout
 
 
-def main() -> int:
-    for line in stdin:  # Keep reading input until EOF is reached
-        line: list = list(map(int, line.strip().split()))
-        stdout.write(f"{line[0] * 4 + line[1] * 6}\n")
+def weight_sum(arr: list) -> str:
+    return f"{4 * arr[0] + 6 * arr[1]}\n"
+
+
+def main() -> int
+    for line in stdin:  # Keep reading input until EOF is reached.
+        stdout.write(weight_sum(list(map(int, line.strip().split()))))
 
     return 0
 
