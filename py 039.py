@@ -1,4 +1,4 @@
-from sys import stdin, stdout
+from sys import stdin, stdout, exit
 
 
 def greedy_multiplication(n: int) -> str:
