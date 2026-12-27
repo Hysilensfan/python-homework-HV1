@@ -1,11 +1,28 @@
-for _ in range(int(input())):
-    n: str = input()
-    tot: int = 0
-    count_O: int = 0
-    for c in n:
+from sys import stdin, stdout, exit
+
+
+def statistics(s: str) -> str:
+    total: int = 0
+    o: int = 1
+
+    for c in s:
         if c == 'O':
-            tot += 1 + count_O
-            count_O += 1
+            total += o
+            o += 1
         else:
-            count_O = 0
-    print(tot)
+            o = 1  # Reset deserve score.
+
+    return f"{total}\n"
+
+
+def main() -> int:
+    times: int = int(stdin.readline())
+
+    for _ in range(times):
+        line: str = stdin.readline().strip()
+        stdout.write(statistics(line))
+
+    return 0
+
+
+exit(main())
