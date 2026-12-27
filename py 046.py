@@ -1,4 +1,4 @@
-from sys import stdin, stdout
+from sys import stdin, stdout, exit
 from re import Pattern, compile
 
 query_table: dict[str, int] = {  # 直接使用預計算的結果(如: 'A' 對應 1 * 0 + 0 * 9)
