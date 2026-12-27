@@ -1,7 +1,7 @@
 from sys import stdin, stdout, exit
 from re import Pattern, compile
 
-query_table: dict[str, int] = {  # 直接使用預計算的結果(如: 'A' 對應 1 * 0 + 0 * 9)
+query_table: dict[str, int] = {  # Use precomputed results directly (e.g., 'A' corresponds to 1 * 0 + 0 * 9)
     'A': 1, 'B': 10, 'C': 19, 'D': 28, 'E': 37,
     'F': 46, 'G': 55, 'H': 64, 'I': 39, 'J': 73,
     'K': 82, 'L': 2, 'M': 11, 'N': 20, 'O': 48,
@@ -11,7 +11,7 @@ query_table: dict[str, int] = {  # 直接使用預計算的結果(如: 'A' 對�
 }
 
 weight: tuple[int, ...] = (8, 7, 6, 5, 4, 3, 2, 1, 1)
-pattern: Pattern[str] = compile(r"[A-Z]\d{9}")  # 一個大寫字母跟 9 個數字
+pattern: Pattern[str] = compile(r"[A-Z]\d{9}")  # One uppercase letter followed by 9 digits
 
 
 def roc_id_card(data: str) -> str:
@@ -28,9 +28,9 @@ def main() -> int:
     for _ in range(times):
         line: str = stdin.readline().strip()
 
-        if not pattern.fullmatch(line) or line[1] not in "12":  # Pattern.fullmatch() 檢查一整個字串
+        if not pattern.fullmatch(line) or line[1] not in "12":  # Pattern.fullmatch() checks the entire string
             stdout.write("0\n")
-            continue  # 直接跳過此筆測資
+            continue  # Skip this test case
 
         stdout.write(roc_id_card(line))
 
