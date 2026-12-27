@@ -1,4 +1,4 @@
-from sys import stdin, stdout
+from sys import stdin, stdout, exit
 
 
 def biggest_second_biggest_number(numbers: list[int]) -> str:
