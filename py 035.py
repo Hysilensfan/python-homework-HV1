@@ -3,11 +3,11 @@ from collections import Counter
 from collections.abc import Iterable
 from itertools import combinations
 
-hand_type_score: dict[str, int] = {  # 牌型與對應的分數
+hand_type_score: dict[str, int] = {  # Hand types and their corresponding scores
     word: num for word, num in zip(("同花順", "四條", "葫蘆", "順子", "三條", "兩對", "一對", "雜牌"), range(7, -1, -1))
 }
 
-rank_multiplicity: dict[tuple[int, ...], str] = {  # 對應的數學結構
+rank_multiplicity: dict[tuple[int, ...], str] = {  # Corresponding mathematical structure
     (1, 4): "四條",
     (2, 3): "葫蘆",
     (1, 1, 3): "三條",
@@ -17,15 +17,15 @@ rank_multiplicity: dict[tuple[int, ...], str] = {  # 對應的數學結構
 
 
 def identify_hand(cards: tuple[int, ...]) -> str:
-    ranks: list[int] = [(num - 1) % 13 + 1 for num in cards]  # 查詢對應點數
-    ranks_counts: tuple[int, ...] = tuple(sorted(Counter(ranks).values()))  # 整數分割
+    ranks: list[int] = [(num - 1) % 13 + 1 for num in cards]  # Get the corresponding card ranks
+    ranks_counts: tuple[int, ...] = tuple(sorted(Counter(ranks).values()))  # Integer partition
 
     if ranks_counts in rank_multiplicity:
-        return rank_multiplicity[ranks_counts]  # 查表
+        return rank_multiplicity[ranks_counts]  # Look up the table
 
     if len(set(ranks)) == 5 and max(ranks) - min(ranks) == 4 or set(ranks) == {1, 10, 11, 12, 13}:
         return "同花順" if (max(cards) - 1) // 13 == (
-                min(cards) - 1) // 13 else "順子"  # 比對是否同花色，因為前面已經比對過使否遞增，所以直接使用(max(cards) - 1) // 13 == (min(cards) - 1) // 13
+                min(cards) - 1) // 13 else "順子"  # Check whether the suits match. Since we have already checked the sequence, we can directly compare (max(cards) - 1) // 13 == (min(cards) - 1) // 13.
 
     return "雜牌"
 
