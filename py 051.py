@@ -1,10 +1,24 @@
-from collections import Counter as C
+from sys import stdin, stdout, exit
+from collections import Counter
 
-dict_: list = []
-for i in range(int(input())):
-    dict_.append(input().split()[0])
 
-k = list(sorted(C(dict_).items()))
+records: list[str] = []  # Store all recorded data
 
-for c in range(len(k)):
-    print(f"{k[c][0]} {k[c][1]}" )
+def friends_classify() -> str:
+    processed: list[tuple[str, int]] = sorted(Counter(records).items())
+
+    return '\n'.join(f"{name} {row}" for name, row in processed)
+
+def main() -> int:
+    times: int = int(stdin.readline())
+
+    for _ in range(times):
+        line: str = stdin.readline().strip().split()[0]  # Only add the first entry (the nationality corresponding to each person)
+        records.append(line)
+
+    stdout.write(f"{friends_classify()}\n")
+
+    return 0
+
+
+exit(main())
