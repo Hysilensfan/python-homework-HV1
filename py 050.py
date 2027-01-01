@@ -1,6 +1,17 @@
-# First method
-a, b = [list(map(int, input().split())) for _ in range(2]
-print(a[0] * b[0] + a[1] * b[1] + a[2] * b[2])
+from sys import stdin, stdout, exit
+from collections.abc import Iterable
 
-# Second method
-print(sum(a * b for a, b in zip(*[map(int, input().split()) for _ in range(2)])))
+
+def vector_inner_product(vector1: Iterable[int], vector2: Iterable[int]) -> str:
+    return f"{sum(n1 * n2 for n1, n2 in zip(vector1, vector2))}"
+
+
+def main() -> int:
+    line_arr: list[map] = [map(int, stdin.readline().strip().split()) for _ in range(2)]
+
+    stdout.write(f"{vector_inner_product(*line_arr)}\n")
+
+    return 0
+
+
+exit(main())
