@@ -20,7 +20,7 @@ def main() -> int:
     times: int = int(stdin.readline())
 
     for _ in range(times):
-        line = stdin.readline().strip().split(", ")
+        line: str = stdin.readline().strip().split(", ")
 
         stdout.write(f"{regularity_string(*line)}\n")
 
