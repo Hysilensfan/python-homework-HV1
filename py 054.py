@@ -1,19 +1,32 @@
-while True:
-    a, b = map(int,input().split())
-    if a == 0 and b == 0:
-        break
-    tot = plus = 0
-    length = max(len(str(a)), len(str(b)))
-    a, b = str(a).zfill(length), str(b).zfill(length)
-    for i in range(length):
-        if ((int(a[i]) + int(b[i]))+plus)>=10:
-            plus=1
-            tot += 1
-        else:
-            plus=0
-    if 2 > tot > 0:
-        print(f"{tot} carry operation.")
-    elif tot > 1:
-        print(f"{tot} carry operations.")
-    else:
-        print("No carry operation.")
+from sys import stdin, stdout, exit
+
+
+def digit_sum(n: int) -> int:
+    return sum(int(char) for char in str(n))
+
+
+def carry_processes(d1: int, d2: int) -> str:
+    carries: int = (digit_sum(d1) + digit_sum(d2) - digit_sum(d1 + d2)) // 9  # In decimal addition, the sum of the digits before addition is always greater than the sum of the digits after addition by a multiple of 9.
+
+    if carries > 1:
+        return f"{carries} carry operations."
+
+    elif carries == 1:
+        return f"{carries} carry operation."
+
+    return "No carry operation."
+
+
+def main() -> int:
+    for line in stdin:
+        line: str = line.strip()
+
+        if line == "0 0":
+            break
+
+        stdout.write(f"{carry_processes(*map(int, line.split()))}\n")
+
+    return 0
+
+
+exit(main())
